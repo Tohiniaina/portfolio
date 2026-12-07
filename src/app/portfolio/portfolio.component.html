@@ -1,114 +1,21 @@
-<div class="portfolio-section" id="skills">
+<section class="section" id="skills">
   <div class="container">
-    <div class="portfolio-content">
-      <p class="section-label">03. Stack</p>
-      <h2 class="section-title">Mes Compétences</h2>
-      <div class="skills-grid">
-        <div class="skill-card">
-          <div class="skill-icon">
-            <img src="assets/logo/icons8-logo-java-coffee-cup-100.png" alt="Java">
-          </div>
-          <h3 class="skill-name">Java</h3>
+    <h2 class="section-title">La stack, étape par étape</h2>
+    <p class="section-intro">Rangée dans l’ordre où la donnée la traverse.</p>
+    <div class="section-body">
+      @for (stage of stages; track stage.verb) {
+        <div class="stack-row">
+          <h3>{{ stage.verb }}<small>{{ stage.scope }}</small></h3>
+          <ul class="chips">
+            @for (tool of stage.tools; track tool.name) {
+              <li class="chip">
+                <img [src]="tool.logo" alt="" width="20" height="20" loading="lazy">
+                {{ tool.name }}
+              </li>
+            }
+          </ul>
         </div>
-        
-        <div class="skill-card">
-          <div class="skill-icon">
-            <img src="assets/logo/icons8-python-100.png" alt="Python">
-          </div>
-          <h3 class="skill-name">Python</h3>
-        </div>
-        
-        <div class="skill-card">
-          <div class="skill-icon">
-            <img src="assets/logo/icons8-c-sharp-logo-100.png" alt="C#">
-          </div>
-          <h3 class="skill-name">C#</h3>
-        </div>
-        
-        <div class="skill-card">
-          <div class="skill-icon">
-            <img src="assets/logo/icons8-angularjs-100.png" alt="Angular">
-          </div>
-          <h3 class="skill-name">Angular</h3>
-        </div>
-        
-        <div class="skill-card">
-          <div class="skill-icon">
-            <img src="assets/logo/icons8-react-native-100.png" alt="React">
-          </div>
-          <h3 class="skill-name">React</h3>
-        </div>
-        
-        <div class="skill-card">
-          <div class="skill-icon">
-            <img src="assets/logo/icons8-postgresql-100.png" alt="PostgreSQL">
-          </div>
-          <h3 class="skill-name">PostgreSQL</h3>
-        </div>
-        
-        <div class="skill-card">
-          <div class="skill-icon">
-            <img src="assets/logo/starrocks-1336519700468980692_128px.png" alt="StarRocks">
-          </div>
-          <h3 class="skill-name">StarRocks</h3>
-        </div>
-        
-        <div class="skill-card">
-          <div class="skill-icon">
-            <img src="assets/logo/icons8-docker-100.png" alt="Docker">
-          </div>
-          <h3 class="skill-name">Docker</h3>
-        </div>
-        
-        <div class="skill-card">
-          <div class="skill-icon">
-            <img src="assets/logo/icons8-kubernetes-100.png" alt="Kubernetes">
-          </div>
-          <h3 class="skill-name">Kubernetes</h3>
-        </div>
-        
-        <div class="skill-card">
-          <div class="skill-icon">
-            <img src="assets/logo/icons8-google-cloud-platform-100.png" alt="Google Cloud Platform">
-          </div>
-          <h3 class="skill-name">Google Cloud Platform</h3>
-        </div>
-
-        <div class="skill-card">
-          <div class="skill-icon">
-            <img src="assets/logo/apache-airflow.png" alt="Apache Airflow">
-          </div>
-          <h3 class="skill-name">Apache Airflow</h3>
-        </div>
-
-        <div class="skill-card">
-          <div class="skill-icon">
-            <img src="assets/logo/apache-superset.png" alt="Apache Superset">
-          </div>
-          <h3 class="skill-name">Apache Superset</h3>
-        </div>
-
-        <div class="skill-card">
-          <div class="skill-icon">
-            <img src="assets/logo/icons8-prometheus-100.png" alt="Prometheus">
-          </div>
-          <h3 class="skill-name">Prometheus</h3>
-        </div>
-
-        <div class="skill-card">
-          <div class="skill-icon">
-            <img src="assets/logo/icons8-grafana-100.png" alt="Grafana">
-          </div>
-          <h3 class="skill-name">Grafana</h3>
-        </div>
-
-        <!-- <div class="skill-card">
-          <div class="skill-icon">
-            <img src="assets/logo/flink_squirrel_100_color.png" alt="google-cloud-platform">
-          </div>
-          <h3 class="skill-name">Apache Flink</h3>
-        </div> -->
-      </div>
+      }
     </div>
   </div>
-</div>
+</section>

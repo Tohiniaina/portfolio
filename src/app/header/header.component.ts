@@ -1,13 +1,13 @@
-import { Component, HostListener, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./header.component.css']
 })
 export class HeaderComponent implements OnInit {
   menuOpen = false;
-  isDark = false;
   activeSection = '';
 
   private readonly sectionIds = [
@@ -21,12 +21,7 @@ export class HeaderComponent implements OnInit {
     'contact'
   ];
 
-  constructor() {}
-
   ngOnInit(): void {
-    const stored = localStorage.getItem('portfolio-theme');
-    this.isDark = stored === null ? true : stored === 'dark';
-    document.documentElement.setAttribute('data-theme', this.isDark ? 'dark' : 'light');
     this.updateActiveSection();
   }
 
@@ -38,12 +33,6 @@ export class HeaderComponent implements OnInit {
   @HostListener('document:keydown.escape')
   onEscape(): void {
     this.menuOpen = false;
-  }
-
-  toggleTheme(): void {
-    this.isDark = !this.isDark;
-    localStorage.setItem('portfolio-theme', this.isDark ? 'dark' : 'light');
-    document.documentElement.setAttribute('data-theme', this.isDark ? 'dark' : 'light');
   }
 
   scrollToElement(target: string): void {

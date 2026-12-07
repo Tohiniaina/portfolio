@@ -1,54 +1,82 @@
-<div class="home-section" id="top">
+<header class="hero" id="top">
   <div class="container">
-    <div class="home-grid">
-
-      <div class="home-text">
-        <p class="home-greeting">
-          <span class="terminal-prompt">$</span> whoami<span class="caret">_</span>
-        </p>
-        <h1 class="profile-name">Léo Randriantahina</h1>
-        <h2 class="profile-title">
-          <span class="typed-role">Développeur &amp; Data/DevOps Engineer</span>
-        </h2>
-        <p class="profile-desc">
-          Je conçois des pipelines de données, j'automatise des infrastructures et je développe des applications
-          de bout en bout. Certifié <span class="tag-inline">Google Associate Cloud Engineer</span>.
+    <div class="hero-top">
+      <div class="hero-text">
+        <h1 class="profile-name"><span>Léo</span>&ngsp;<span>Randriantahina</span></h1>
+        <p class="lede">
+          Data engineer et développeur à Antananarivo. Je construis les pipelines qui amènent la donnée
+          jusqu’aux tableaux de bord, et l’infrastructure <strong>Kubernetes</strong> qui les fait tourner.
+          Certifié <strong>Google Associate Cloud Engineer</strong>.
         </p>
 
-        <div class="profile-actions">
-          <button class="btn-primary" (click)="downloadCV()" type="button">
+        <div class="actions">
+          <a class="btn btn-primary" [href]="cvFilePath" download="Léo_Randriantahina_CV.pdf">
             <i class="fas fa-download" aria-hidden="true"></i>
-            <span>Télécharger le CV</span>
-          </button>
-          <a class="btn-secondary" href="#projets" (click)="scrollToProjects(); $event.preventDefault()">
-            <span>Voir mes projets</span>
-            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            Télécharger le CV
           </a>
+          <a class="btn btn-ghost" href="#projets" (click)="scrollToProjects(); $event.preventDefault()">Voir les projets</a>
         </div>
 
-        <div class="social-links">
-          <a href="https://github.com/Tohiniaina" target="_blank" rel="noopener noreferrer me" class="social-link" aria-label="GitHub">
-            <i class="fab fa-github" aria-hidden="true"></i>
-          </a>
-          <a href="https://www.linkedin.com/in/l%C3%A9o-randriantahina" target="_blank" rel="noopener noreferrer me" class="social-link" aria-label="LinkedIn">
-            <i class="fab fa-linkedin" aria-hidden="true"></i>
-          </a>
-          <a href="https://www.facebook.com/tohy.randriatahina" target="_blank" rel="noopener noreferrer me" class="social-link" aria-label="Facebook">
-            <i class="fab fa-facebook" aria-hidden="true"></i>
-          </a>
-        </div>
+        <ul class="social-links">
+          <li>
+            <a href="https://github.com/Tohiniaina" target="_blank" rel="noopener noreferrer me">
+              <i class="fab fa-github" aria-hidden="true"></i> GitHub
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/l%C3%A9o-randriantahina" target="_blank" rel="noopener noreferrer me">
+              <i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn
+            </a>
+          </li>
+          <li>
+            <a href="https://www.facebook.com/tohy.randriatahina" target="_blank" rel="noopener noreferrer me">
+              <i class="fab fa-facebook" aria-hidden="true"></i> Facebook
+            </a>
+          </li>
+        </ul>
       </div>
 
-        <div class="home-visual">
-          <div class="profile-image-frame">
-            <img src="assets/profile.jpg" alt="Photo de Léo Randriantahina" class="profile-image" loading="lazy" decoding="async">
-            <div class="status-chip">
-              <span class="status-dot"></span>
-              Ouvert aux opportunités
-            </div>
-          </div>
-        </div>
-
+      <div class="hero-portrait">
+        <img src="assets/profile.jpg" alt="Léo Randriantahina à son poste de travail" class="portrait" width="220" height="275" fetchpriority="high">
+        <p class="status">Ouvert aux opportunités</p>
+      </div>
     </div>
+
+    <!-- L'élément signature : le quotidien de Léo, dessiné comme un DAG Airflow -->
+    <figure class="dag" aria-labelledby="dag-caption">
+      <figcaption class="dag-head">
+        <code>dag_id: production_kpi</code>
+        <span id="dag-caption">Mon quotidien, sous la forme d’un DAG Airflow</span>
+      </figcaption>
+      <div class="dag-scroll" tabindex="0">
+        <svg viewBox="0 0 1040 124" role="img"
+          aria-label="Pipeline de données : extraction des sources, transformation avec Airflow, modélisation dans StarRocks, tableaux de bord Superset ; déployé sur Kubernetes, supervisé avec Prometheus et Grafana.">
+          <path class="edge" d="M200 52 H260" />
+          <path class="edge" d="M460 52 H520" />
+          <path class="edge" d="M720 52 H780" />
+          <g class="node" transform="translate(0,20)">
+            <rect width="200" height="64" rx="10" /><rect class="bar" width="6" height="64" rx="3" />
+            <text x="20" y="28">extract_sources</text><text class="tool" x="20" y="48">Bases et fichiers métier</text>
+          </g>
+          <g class="node" transform="translate(260,20)">
+            <rect width="200" height="64" rx="10" /><rect class="bar" width="6" height="64" rx="3" />
+            <text x="20" y="28">transform_load</text><text class="tool" x="20" y="48">Apache Airflow, Python</text>
+          </g>
+          <g class="node" transform="translate(520,20)">
+            <rect width="200" height="64" rx="10" /><rect class="bar" width="6" height="64" rx="3" />
+            <text x="20" y="28">dwh_models</text><text class="tool" x="20" y="48">StarRocks</text>
+          </g>
+          <g class="node" transform="translate(780,20)">
+            <rect width="200" height="64" rx="10" /><rect class="bar" width="6" height="64" rx="3" />
+            <text x="20" y="28">kpi_dashboards</text><text class="tool" x="20" y="48">Apache Superset</text>
+          </g>
+          <text class="infra" x="0" y="118">Déployé sur Kubernetes, supervisé avec Prometheus et Grafana, livré en CI/CD GitLab</text>
+        </svg>
+      </div>
+      <div class="dag-legend" aria-hidden="true">
+        <span class="legend-task">tâche réussie</span>
+        <span class="legend-flow">flux de données</span>
+      </div>
+    </figure>
   </div>
-</div>
+</header>

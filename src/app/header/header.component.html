@@ -1,7 +1,5 @@
-<nav class="navbar">
-  <a class="navbar-brand" href="#top" (click)="scrollToElement('top'); $event.preventDefault()">
-    <span class="brand-bracket"><</span><span class="highlight">Léo</span><span class="brand-bracket">/></span>
-  </a>
+<nav class="navbar" aria-label="Navigation principale">
+  <a class="navbar-brand" href="#top" (click)="scrollToElement('top'); $event.preventDefault()">Léo R.</a>
 
   <div class="navbar-right">
     <div class="navbar-links" id="navbar-links" [class.active]="menuOpen">
@@ -15,10 +13,6 @@
       <a class="nav-link" href="#projets" [class.active]="activeSection === 'projets'" (click)="scrollToElement('projets'); $event.preventDefault()"><span class="link-text">Projets</span></a>
       <a class="nav-link" href="#contact" [class.active]="activeSection === 'contact'" (click)="scrollToElement('contact'); $event.preventDefault()"><span class="link-text">Contact</span></a>
     </div>
-
-    <!--<button class="theme-toggle" (click)="toggleTheme()" [attr.aria-label]="isDark ? 'Activer le mode clair' : 'Activer le mode sombre'" title="{{ isDark ? 'Mode clair' : 'Mode sombre' }}">
-      <i class="fas" [class.fa-sun]="isDark" [class.fa-moon]="!isDark"></i>
-    </button>-->
 
     <button
       type="button"

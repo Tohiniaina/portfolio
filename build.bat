@@ -1,1 +1,1 @@
-ng build --output-path docs --base-href /portfolio/
+ng build --base-href /portfolio/
