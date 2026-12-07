@@ -21,7 +21,7 @@ export class ProjectsService {
     {
       id: 1,
       name: 'CodexConstruction',
-      frontEnd: 'Angular JS',
+      frontEnd: 'Angular',
       backEnd: 'SpringBoot (JAVA)',
       database: 'PostgreSQL',
       description: "Une application de gestion pour une entreprise BTP, permettant de gérer les aspects techniques et financiers des projets de construction. Elle offre la création et la visualisation de devis, le suivi des travaux, des tableaux de bord de suivi et des statistiques.",
