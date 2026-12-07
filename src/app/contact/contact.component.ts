@@ -1,13 +1,9 @@
-import { Component } from '@angular/core';
-import { Title } from '@angular/platform-browser';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'app-contact',
   templateUrl: './contact.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./contact.component.css']
 })
-export class ContactComponent {
-  constructor(private titleService: Title) {
-    this.titleService.setTitle('Léo Randriantahina - Contact');
-  }
-}
+export class ContactComponent {}

@@ -1,129 +1,88 @@
 .navbar {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
+  inset: 0 0 auto 0;
+  height: var(--nav-height);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem 2.5rem;
-  background: rgba(10, 14, 15, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border-color);
+  padding: 0 max(28px, calc((100vw - 1160px) / 2 + 28px));
+  background: rgba(243, 246, 248, 0.92);
+  backdrop-filter: saturate(1.4) blur(10px);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--hairline);
   z-index: 1000;
 }
 
-html[data-theme="light"] .navbar {
-  background: rgba(251, 253, 252, 0.8);
-}
-
 .navbar-brand {
-  display: inline-flex;
-  align-items: center;
-  font-family: var(--font-mono);
-  font-size: 1.1rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  cursor: pointer;
-  user-select: none;
-  color: inherit;
+  font: 800 var(--s1)/1 var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-decoration: none;
 }
 
 .navbar-brand:hover {
-  opacity: 1;
-}
-
-.brand-bracket {
-  color: var(--text-muted);
-}
-
-.highlight {
-  color: var(--primary-color);
+  color: var(--cobalt);
 }
 
 .navbar-right {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
 }
 
 .navbar-links {
   display: flex;
-  gap: 0.25rem;
+  gap: 4px;
   align-items: center;
 }
 
 .nav-link {
   position: relative;
-  color: var(--text-secondary);
+  color: var(--ink-soft);
   text-decoration: none;
   font-size: 0.875rem;
   font-weight: 500;
-  padding: 0.5rem 0.875rem;
-  cursor: pointer;
-  border-radius: var(--radius-sm);
-  transition: color 0.2s ease, background 0.2s ease;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: color 0.2s ease;
 }
 
-html[data-theme="light"] .nav-link {
-  color: var(--text-primary);
-  font-weight: 500;
+.nav-link:hover {
+  color: var(--ink);
 }
 
-.nav-link:hover,
+/* La section courante est soulignée en cobalt, comme le flux du DAG */
 .nav-link.active {
-  color: var(--text-primary);
-  background: var(--surface-elevated);
-  opacity: 1;
+  color: var(--ink);
 }
 
-.nav-link.active,
-html[data-theme="light"] .nav-link.active {
-  color: var(--primary-color);
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 2px;
+  border-bottom: 2px solid var(--cobalt);
 }
 
 .menu-toggle {
   display: none;
-  font-size: 1.35rem;
-  cursor: pointer;
-  color: var(--text-primary);
-  padding: 0.25rem 0.5rem;
-  user-select: none;
+  font-size: 1.3rem;
+  color: var(--ink);
+  width: 44px;
+  height: 44px;
   background: transparent;
   border: 0;
-  border-radius: var(--radius-sm);
+  border-radius: 8px;
+  cursor: pointer;
 }
 
 .menu-toggle:hover {
-  background: var(--surface-elevated);
-}
-
-.theme-toggle {
-  background: transparent;
-  border: 1px solid var(--border-color);
-  border-radius: 50%;
-  width: 38px;
-  height: 38px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  transition: all 0.2s ease;
-  color: var(--text-secondary);
-  font-size: 1rem;
-}
-
-.theme-toggle:hover {
-  color: var(--primary-color);
-  border-color: var(--primary-color);
-  background: rgba(var(--primary-rgb), 0.08);
+  background: var(--surface);
 }
 
 @media (max-width: 1000px) {
   .navbar {
-    padding: 0.85rem 1.25rem;
+    padding: 0 12px 0 20px;
   }
 
   .menu-toggle {
@@ -138,10 +97,10 @@ html[data-theme="light"] .nav-link.active {
     top: 100%;
     left: 0;
     right: 0;
-    background: var(--surface-dark);
-    border-bottom: 1px solid var(--border-color);
-    padding: 0.5rem;
-    gap: 0.125rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--hairline);
+    padding: 8px;
+    gap: 2px;
   }
 
   .navbar-links.active {
@@ -149,8 +108,12 @@ html[data-theme="light"] .nav-link.active {
   }
 
   .nav-link {
-    width: 100%;
-    padding: 0.85rem 1rem;
-    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+  }
+
+  .nav-link.active::after {
+    left: 16px;
+    right: auto;
+    width: 24px;
   }
 }
